@@ -20,13 +20,17 @@ std::expected<Reading, Error> read_sensor(const std::string& temperature_path, c
         return std::unexpected(Error::OpenFailed);
     }
     int temperature = 0;
-    temperature_sensor >> temperature;
+    if(!temperature_sensor >> temperature) {
+        return std::unexpected(Error::ReadFailed);
+    }
     std::ifstream humidity_sensor(humidity_path);
     if (!humidity_sensor.is_open()) {
         return std::unexpected(Error::OpenFailed);
     }
     int humidity = 0;
-    humidity_sensor >> humidity;
+    if(!humidity_sensor >> humidity) {
+        return std::unexpected(Error::ReadFailed);
+    }
     return Reading{temperature, humidity};
 } 
 
@@ -38,7 +42,7 @@ int main() {
         return 1;
     }
     std::cout << "Temperature: " << temp_reading->millidegrees << " millidegrees\n";
-    std::cout << "Relative Humidity: " << temp_reading->humidity_millipercent << " %\n";
+    std::cout << "Relative Humidity: " << temp_reading->humidity_millipercent << " millipercent\n";
     return 0;
 }
 
