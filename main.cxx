@@ -20,7 +20,7 @@ std::expected<Reading, Error> read_sensor(const std::string& temperature_path, c
         return std::unexpected(Error::OpenFailed);
     }
     int temperature = 0;
-    if(!temperature_sensor >> temperature) {
+    if(!(temperature_sensor >> temperature)) {
         return std::unexpected(Error::ReadFailed);
     }
     std::ifstream humidity_sensor(humidity_path);
@@ -28,7 +28,7 @@ std::expected<Reading, Error> read_sensor(const std::string& temperature_path, c
         return std::unexpected(Error::OpenFailed);
     }
     int humidity = 0;
-    if(!humidity_sensor >> humidity) {
+    if(!(humidity_sensor >> humidity)) {
         return std::unexpected(Error::ReadFailed);
     }
     return Reading{temperature, humidity};
