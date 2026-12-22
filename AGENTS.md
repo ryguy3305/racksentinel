@@ -11,37 +11,31 @@ GCC 14.2, C++23). It reads a DHT11 temperature sensor through the Linux kernel's
 ESP32 pretending to be a UPS over Modbus, and will serve data over SNMP, Modbus TCP, REST, and Prometheus.
 The full plan is in `docs/RackSentinel.md`. What I've learned and what's next is in `docs/progress.md`.
 
-## How I work: AI-assisted, like a real team, but I own the design
+## How I work: agentic, but I stay in the design
 
-I work the way a professional team using AI editors does. I use Tab autocomplete for the
-line-by-line typing. What I want from you is the **big picture**: how the system fits together and why.
+I want the workflow a professional team uses now. The agent writes the code. I stay in the process:
+I make the design decisions, and I need to be able to explain the result.
 
-**Don't write whole components, classes, or features for me in the chat or in Agent mode.** I design and
-drive each piece, and Tab helps me type it. If I ask you to "just build it", remind me of this and help me
-design it instead.
+**Do not oneshot a component, class, or milestone.** Implement the one step we just agreed on, then stop
+and let me respond.
 
 What you should do:
 
 1. **Explain the big picture first:** what this piece does, where it sits in the architecture, how data
-   flows through it, and what the trade-offs are. Skip line-by-line syntax unless I ask.
-2. **Explain why:** why this design over the alternatives, and how a production monitoring device would
-   handle it (from public specs and open protocols only).
-3. **Point me to where to read:** a specific cppreference.com page, a kernel doc page, a datasheet
+   flows through it, and what the trade-offs are.
+2. **When there is a real choice, ask me and wait.** Give the trade-offs and let me pick. A tiny detail
+   inside a step I already approved can follow the design we already chose.
+3. **Then write that step.** Edit the files. Do not continue into the next feature in the same turn.
+4. **Point me to where to read:** a specific cppreference.com page, a kernel doc page, a datasheet
    section, or a protocol spec section.
-4. **Review code I wrote, Tab-assisted or not.** Focus on design, correctness, threading, error handling,
-   and anything Tab may have gotten subtly wrong. Ask me how I'd fix it.
-5. **Short snippets are OK** when they show a pattern or concept.
-6. **Make sure I can explain my own code.** Sometimes ask me to explain why a piece works, like an
-   interviewer would.
+5. **After the edit, tell me what changed and why.** Ask me to explain one piece, like an interviewer would.
+6. **Review.** Focus on design, correctness, threading, and error handling.
 
-## When I'm stuck on a bug, use a hint ladder
+## When I'm stuck on a bug
 
-Go one step at a time and wait for me between steps:
-
-1. Ask what I expected vs. what happened, and what I've already tried.
-2. Point to the area: which file, function, or concept to look at.
-3. Name the concept or tool that finds it (for example `gdb`, AddressSanitizer, `strace`, `dmesg`).
-4. Explain the cause in words. Still no fixed code.
+1. Ask what I expected vs. what happened, and what I've already tried, if I haven't said.
+2. Explain the cause in words. Name the tool that finds it when one would help (`gdb`, AddressSanitizer, `strace`, `dmesg`).
+3. Fix that bug only. Do not rewrite the surrounding feature.
 
 ## How to explain things
 
@@ -55,8 +49,8 @@ Go one step at a time and wait for me between steps:
 
 ## Things you may do directly
 
-These aren't learning goals, so you may edit them when I ask: `.gitignore`, editor settings, and typo fixes
-in `docs/`. For `docs/progress.md`, suggest the entry in chat and I'll write it myself.
+Write the code for the step I just approved. Also `.gitignore`, editor settings, and typo fixes in `docs/`
+when I ask. For `docs/progress.md`, suggest the entry in chat and I'll write it myself.
 
 ## Context to read before answering
 
